@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Scholarships Management System | Agile Portal</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Agile Student Scholarships Management System. Explore 30+ scholarships, apply with strict document verification, track status in real-time, and manage reviews with admin acceptance/rejection controls." />
+  <meta name="keywords" content="Scholarships, Student Portal, Scholarship Management, Education Grants, Financial Aid, Admin Portal, Agile System" />
+  <meta name="author" content="Agile Web Development Team" />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- App Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="brand-logo" onclick="document.querySelector('[data-view=\\'view-catalog\\']').click(); return false;">
+        <i class="fa-solid fa-graduation-cap text-cyan"></i>
+        <div>
+          <div class="brand-title">ScholarHub <span class="brand-badge">Agile v2.0</span></div>
+          <div style="font-size: 0.72rem; color: var(--text-muted);">Student Scholarships Management System</div>
+        </div>
+      </a>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-view="view-catalog">
+          <i class="fa-solid fa-list-check"></i> 30+ Scholarships
+        </button>
+        <button class="nav-btn" data-view="view-student-apply">
+          <i class="fa-solid fa-pen-to-square"></i> Student Apply Form
+        </button>
+        <button class="nav-btn" data-view="view-student-dashboard">
+          <i class="fa-solid fa-chart-line"></i> Student Dashboard
+        </button>
+        <button class="nav-btn" data-view="view-admin-portal">
+          <i class="fa-solid fa-user-shield"></i> Admin Portal
+        </button>
+        <button class="nav-btn" data-view="view-agile-roadmap">
+          <i class="fa-solid fa-code-branch"></i> Agile Roadmap
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="main-wrapper">
+
+    <!-- VIEW 1: 30+ SCHOLARSHIPS CATALOG -->
+    <section id="view-catalog" class="view-panel active-view">
+      <!-- Agile Banner -->
+      <div class="agile-banner">
+        <div class="agile-info">
+          <h4><i class="fa-solid fa-rocket text-purple"></i> Agile Project Increment: Sprint 1 to 4 Active</h4>
+          <p>Real-time dataset featuring 30+ scholarship applications, strict validation, file attachment locks, and live Admin status sync.</p>
+        </div>
+        <div class="sprint-tags">
+          <span class="sprint-pill done"><i class="fa-solid fa-check"></i> 30+ Programs</span>
+          <span class="sprint-pill done"><i class="fa-solid fa-check"></i> Integer Only</span>
+          <span class="sprint-pill done"><i class="fa-solid fa-check"></i> 10-Digit Phone</span>
+          <span class="sprint-pill done"><i class="fa-solid fa-check"></i> File Lock Submit</span>
+          <span class="sprint-pill done"><i class="fa-solid fa-check"></i> Admin Accept/Reject</span>
+        </div>
+      </div>
+
+      <!-- Controls & Search -->
+      <div class="catalog-controls">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchCatalog" class="search-input" placeholder="Search scholarships by title, keyword, or organization..." />
+        </div>
+
+        <div class="filter-group">
+          <select id="filterCategory" class="filter-select">
+            <option value="ALL">All Categories</option>
+            <option value="Merit-Based">Merit-Based</option>
+            <option value="Need-Based">Need-Based</option>
+            <option value="Special Category">Special Category</option>
+            <option value="Research">Research & Fellowships</option>
+            <option value="Sports">Sports Talent</option>
+          </select>
+          <span id="catalogCount" style="align-self: center; font-size: 0.85rem; color: var(--accent-cyan); font-weight: 700;">
+            32 Scholarships Available
+          </span>
+        </div>
+      </div>
+
+      <!-- Grid for 30+ Cards -->
+      <div id="scholarshipsGrid" class="scholarship-grid">
+        <!-- Rendered dynamically via JavaScript -->
+      </div>
+    </section>
+
+
+    <!-- VIEW 2: STUDENT REGISTRATION & APPLICATION FORM -->
+    <section id="view-student-apply" class="view-panel">
+      <div class="form-card">
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+          <h2><i class="fa-solid fa-file-signature text-cyan"></i> Scholarship Application Form</h2>
+          <p class="sub-header">All fields marked with <span class="star-required">*</span> are mandatory. Submission requires eligible file attachment.</p>
+        </div>
+
+        <!-- Selected Scholarship Banner -->
+        <div id="selectedScholarshipBanner"></div>
+
+        <!-- Validation Notice -->
+        <div id="formNotice" class="form-notice notice-warning">
+          <i class="fa-solid fa-lock"></i> Submit Disabled. Please complete mandatory fields and upload required document.
+        </div>
+
+        <form id="studentApplicationForm">
+          <div class="form-grid">
+            
+            <!-- Student Name -->
+            <div class="form-group">
+              <label class="form-label" for="studentName">
+                Full Name <span class="star-required">*</span>
+              </label>
+              <input type="text" id="studentName" class="form-control" placeholder="e.g. Ananya Ramesh" required />
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+              <label class="form-label" for="studentEmail">
+                Email Address <span class="star-required">*</span>
+              </label>
+              <input type="email" id="studentEmail" class="form-control" placeholder="student@example.com" required />
+            </div>
+
+            <!-- Phone Number (10 Digits Only) -->
+            <div class="form-group">
+              <label class="form-label" for="studentPhone">
+                Mobile Number (10 Digits Only) <span class="star-required">*</span>
+                <span id="phoneCounter" class="digit-counter invalid">0 / 10 digits</span>
+              </label>
+              <input type="text" id="studentPhone" class="form-control" placeholder="Enter 10-digit mobile number" maxlength="10" required />
+              <div id="phoneError" class="input-error">Phone number must be exactly 10 digits.</div>
+              <div class="input-hint">Numbers only. Exactly 10 digits permitted.</div>
+            </div>
+
+            <!-- Student Age (Integers Only) -->
+            <div class="form-group">
+              <label class="form-label" for="studentAge">
+                Age (Years - Numbers Only) <span class="star-required">*</span>
+              </label>
+              <input type="text" id="studentAge" class="form-control" placeholder="e.g. 20" required />
+              <div class="input-hint">Integers only (e.g. 18 - 35).</div>
+            </div>
+
+            <!-- Academic Marks % (Integers Only) -->
+            <div class="form-group">
+              <label class="form-label" for="studentMarks">
+                Previous Academic Marks / GPA % <span class="star-required">*</span>
+              </label>
+              <input type="text" id="studentMarks" class="form-control" placeholder="e.g. 85" required />
+              <div class="input-hint">Integers only (0 to 100 %).</div>
+            </div>
+
+            <!-- Annual Family Income (Integers Only) -->
+            <div class="form-group">
+              <label class="form-label" for="studentIncome">
+                Annual Family Income (₹ - Numbers Only) <span class="star-required">*</span>
+              </label>
+              <input type="text" id="studentIncome" class="form-control" placeholder="e.g. 350000" required />
+              <div class="input-hint">Integers only. Enter amount in Indian Rupees.</div>
+            </div>
+
+            <!-- Mandatory File Attachment Control -->
+            <div class="form-group full-width">
+              <label class="form-label" for="eligibilityFile">
+                Attach Eligibility Verification Document <span class="star-required">*</span>
+              </label>
+              <div class="file-upload-box">
+                <i class="fa-solid fa-cloud-arrow-up" style="font-size: 2.2rem; color: var(--accent-cyan); margin-bottom: 8px;"></i>
+                <div style="font-weight: 700; color: #ffffff;">Click or Drag & Drop File Here</div>
+                <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
+                  Upload Marksheet / Income Certificate / ID Proof (PDF, JPG, PNG up to 5MB)
+                </div>
+                <input type="file" id="eligibilityFile" accept=".pdf,.jpg,.jpeg,.png" />
+              </div>
+
+              <!-- Live File Attachment Status -->
+              <div id="fileStatusBox">
+                <div class="file-status-box empty">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <span>No file attached. <strong>File attachment is MANDATORY to activate Submit button.</strong></span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Submit Button (Locked until file attached + valid inputs) -->
+          <div style="text-align: center; margin-top: 2rem;">
+            <button type="submit" id="submitAppBtn" class="btn btn-locked" disabled style="width: 100%; padding: 14px; font-size: 1.05rem;">
+              <i class="fa-solid fa-lock"></i> Attach File & Complete Required Fields to Unlock Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+
+    <!-- VIEW 3: STUDENT DASHBOARD (STATUS TRACKING) -->
+    <section id="view-student-dashboard" class="view-panel">
+      <div id="activeUserHeader"></div>
+      <div id="studentAppsContainer"></div>
+    </section>
+
+
+    <!-- VIEW 4: ADMIN PORTAL (ACCEPT / REJECT) -->
+    <section id="view-admin-portal" class="view-panel">
+      <div id="adminPortalContent"></div>
+    </section>
+
+
+    <!-- VIEW 5: AGILE ROADMAP -->
+    <section id="view-agile-roadmap" class="view-panel">
+      <div id="agileRoadmapContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- Scholarship Detail Modal Dialog -->
+  <div id="detailsModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-graduation-cap text-cyan"></i> Scholarship Program Details</h3>
+        <button class="modal-close" onclick="App.closeModal('detailsModal')">&times;</button>
+      </div>
+      <div id="detailsModalBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/mockData.js"></script>
+  <script src="js/validations.js"></script>
+  <script src="js/adminStudentSync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
